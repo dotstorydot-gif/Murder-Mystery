@@ -59,7 +59,7 @@ class _NotesScreenState extends ConsumerState<NotesScreen> {
                     itemBuilder: (context, index) {
                       final note = gameState.notes[index];
                       return Container(
-                        margin: const EdgeInsets.bottom(12),
+                        margin: const EdgeInsets.only(bottom: 12),
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: AppTheme.surface,

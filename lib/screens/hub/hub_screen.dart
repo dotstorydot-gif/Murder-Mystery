@@ -17,7 +17,11 @@ class HubScreen extends ConsumerWidget {
     _AppIcon(label: 'Notes', icon: Icons.sticky_note_2_rounded, route: '/notes', color: Color(0xFFFFD60A)),
     _AppIcon(label: 'Map', icon: Icons.map_rounded, route: '/map', color: Color(0xFF32ADE6)),
     _AppIcon(label: 'Store', icon: Icons.shopping_basket_rounded, route: '/store', color: Color(0xFFAF52DE)),
+    _AppIcon(label: 'Secure\nComms', icon: Icons.lock_open_rounded, route: '/secure-comms', color: Color(0xFF00FFFF)),
+    _AppIcon(label: 'History\nLog', icon: Icons.history_rounded, route: '/interrogation-history', color: Color(0xFF8E8E93)),
+    _AppIcon(label: 'Coming\nSoon', icon: Icons.new_releases_rounded, route: '/teasers', color: Color(0xFFFF2D55)),
     _AppIcon(label: 'Evidence\nBag', icon: Icons.work_rounded, route: null, color: AppTheme.accentGold, isSpecial: true),
+
   ];
 
   @override
@@ -95,8 +99,8 @@ class HubScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(state.caseFile?.title ?? 'Loading Case...', style: const TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.w700, fontSize: 16)),
-                      const Text('EPISODE 1 · ACTIVE INVESTIGATION', style: TextStyle(color: AppTheme.accentRed, fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w600)),
+                      Text(state.caseFile?.title ?? 'MURDER OS', style: const TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.w700, fontSize: 16)),
+                      const Text('FORENSIC OS · ACTIVE INVESTIGATION', style: TextStyle(color: AppTheme.accentRed, fontSize: 10, letterSpacing: 1.5, fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),

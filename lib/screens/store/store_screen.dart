@@ -9,6 +9,7 @@ class StoreScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+
     final gameState = ref.watch(gameProvider);
 
     return Scaffold(
@@ -36,49 +37,95 @@ class StoreScreen extends ConsumerWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('FORENSIC CREDITS', style: TextStyle(color: AppTheme.textSecondary, fontSize: 10, letterSpacing: 1.5)),
-                      Text('450 FC', style: const TextStyle(color: AppTheme.textPrimary, fontSize: 24, fontWeight: FontWeight.black)),
+                      const Text('INVESTIGATOR ASSETS', style: TextStyle(color: AppTheme.textSecondary, fontSize: 10, letterSpacing: 1.5)),
+                      Text('${gameState.hintsRemaining} HINTS / ${gameState.energyPoints} ENERGY', 
+                        style: const TextStyle(color: AppTheme.textPrimary, fontSize: 18, fontWeight: FontWeight.w900)),
                     ],
                   ),
                 ],
               ),
             ).animate().fadeIn().slideY(begin: -0.2),
             const SizedBox(height: 32),
-            const Text('PURCHASE ASSETS', style: TextStyle(color: AppTheme.accent, fontWeight: FontWeight.w900, letterSpacing: 2)),
+            const Text('HINT BUNDLES', style: TextStyle(color: AppTheme.accent, fontWeight: FontWeight.w900, letterSpacing: 2)),
             const SizedBox(height: 16),
             _buildStoreItem(
               context,
-              title: 'HINT PACK (x3)',
-              description: 'Reveals crucial evidence during interrogations.',
-              price: '100 FC',
-              icon: Icons.lightbulb_rounded,
-              onTap: () {},
-            ),
-            _buildStoreItem(
-              context,
-              title: 'ENERGY REFILL',
-              description: 'Completely restores your investigative stamina.',
-              price: '50 FC',
-              icon: Icons.bolt_rounded,
-              onTap: () {},
-            ),
-            _buildStoreItem(
-              context,
-              title: 'AUTO-DECRYPTOR',
-              description: 'Bypass ad verification for single file access.',
-              price: '150 FC',
-              icon: Icons.vpn_key_rounded,
-              onTap: () {},
-            ),
-            _buildStoreItem(
-              context,
-              title: 'PREMIUM SUBSCRIPTION',
-              description: 'Unlimited energy, early access to Episode 2, and ad-free experience.',
-              price: '$9.99/mo',
-              icon: Icons.stars_rounded,
+              title: 'BASIC HINT PACK (x3)',
+              description: 'Emergency intel for the stuck investigator.',
+              price: r'$0.99',
+              icon: Icons.lightbulb_outline_rounded,
               isRealMoney: true,
-              onTap: () {},
+              onTap: () async {
+                await monetization.purchaseHintPack(3);
+                ref.read(gameProvider.notifier).addHints(3);
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('3 HINTS ADDED')));
+              },
             ),
+            _buildStoreItem(
+              context,
+              title: 'PRO INVESTIGATOR PACK (x10)',
+              description: 'Full analysis for complex murder cases.',
+              price: r'$2.49',
+              icon: Icons.lightbulb_rounded,
+              isRealMoney: true,
+              onTap: () async {
+                await monetization.purchaseHintPack(10);
+                ref.read(gameProvider.notifier).addHints(10);
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('10 HINTS ADDED')));
+              },
+            ),
+            const SizedBox(height: 24),
+            const Text('STAMINA & TOOLS', style: TextStyle(color: AppTheme.accentGold, fontWeight: FontWeight.w900, letterSpacing: 2)),
+            const SizedBox(height: 16),
+            _buildStoreItem(
+              context,
+              title: 'ENERGY REFILL (+10)',
+              description: 'Immediate restoration of forensic focus.',
+              price: r'$0.99',
+              icon: Icons.bolt_rounded,
+              isRealMoney: true,
+              onTap: () async {
+                await monetization.purchaseEnergyRefill();
+                ref.read(gameProvider.notifier).addEnergy(10);
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ENERGY RESTORED')));
+              },
+            ),
+            _buildStoreItem(
+              context,
+              title: 'UNLIMITED DECRYPTOR (24H)',
+              description: 'Bypass all security locks for 24 hours.',
+              price: r'$1.99',
+              icon: Icons.auto_fix_high_rounded,
+              isRealMoney: true,
+              onTap: () async {
+                await monetization.purchasePremium(); // Simulate premium feature
+                if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('24H DECRYPTOR ACTIVE')));
+              },
+            ),
+            const SizedBox(height: 32),
+            Center(
+              child: Column(
+                children: [
+                   const Text('INVESTIGATOR LEGAL PROTOCOLS', style: TextStyle(color: AppTheme.textSecondary, fontSize: 8, letterSpacing: 2)),
+                   const SizedBox(height: 8),
+                   Row(
+                     mainAxisAlignment: MainAxisAlignment.center,
+                     children: [
+                       TextButton(
+                         onPressed: () => monetization.trackEvent('visit_privacy_policy'),
+                         child: const Text('PRIVACY POLICY', style: TextStyle(color: AppTheme.accent, fontSize: 10, decoration: TextDecoration.underline)),
+                       ),
+                       const Text('|', style: TextStyle(color: AppTheme.border)),
+                       TextButton(
+                         onPressed: () => monetization.trackEvent('visit_tos'),
+                         child: const Text('TERMS OF SERVICE', style: TextStyle(color: AppTheme.accent, fontSize: 10, decoration: TextDecoration.underline)),
+                       ),
+                     ],
+                   ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 40),
           ],
         ),
       ),
@@ -91,15 +138,16 @@ class StoreScreen extends ConsumerWidget {
     required String price,
     required IconData icon,
     bool isRealMoney = false,
+    bool isOwned = false,
     required VoidCallback onTap,
   }) {
     return Container(
-      margin: const EdgeInsets.bottom(16),
+      margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.border),
+        border: Border.all(color: isOwned ? AppTheme.terminalGreen.withOpacity(0.5) : AppTheme.border),
       ),
       child: Row(
         children: [
@@ -109,7 +157,7 @@ class StoreScreen extends ConsumerWidget {
               color: AppTheme.background,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: isRealMoney ? AppTheme.accentGold : AppTheme.accent),
+            child: Icon(icon, color: isOwned ? AppTheme.terminalGreen : (isRealMoney ? AppTheme.accentGold : AppTheme.accent)),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -124,11 +172,13 @@ class StoreScreen extends ConsumerWidget {
           ),
           const SizedBox(width: 16),
           ElevatedButton(
-            onPressed: onTap,
+            onPressed: isOwned ? null : onTap,
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              backgroundColor: isRealMoney ? AppTheme.accentGold : AppTheme.surfaceElevated,
-              foregroundColor: isRealMoney ? Colors.black : AppTheme.accent,
+              backgroundColor: isOwned ? Colors.transparent : (isRealMoney ? AppTheme.accentGold : AppTheme.surfaceElevated),
+              foregroundColor: isOwned ? AppTheme.terminalGreen : (isRealMoney ? Colors.black : AppTheme.accent),
+              disabledForegroundColor: AppTheme.terminalGreen,
+              side: isOwned ? const BorderSide(color: AppTheme.terminalGreen) : BorderSide.none,
             ),
             child: Text(price, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
           ),

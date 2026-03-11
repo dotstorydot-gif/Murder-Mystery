@@ -88,6 +88,33 @@ class EpisodeCompleteScreen extends ConsumerWidget {
                     ],
                   ).animate(delay: 900.ms).fadeIn(),
                   const SizedBox(height: 32),
+                  if (caseFile?.finalTwist != null)
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: AppTheme.surfaceElevated,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppTheme.accent.withOpacity(0.3)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
+                            children: [
+                              Icon(Icons.terminal_rounded, color: AppTheme.accent, size: 16),
+                              SizedBox(width: 8),
+                              Text('DECODED FINAL LOG', style: TextStyle(color: AppTheme.accent, fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            caseFile!.finalTwist!,
+                            style: const TextStyle(color: AppTheme.textPrimary, fontSize: 13, height: 1.6, fontFamily: 'monospace'),
+                          ),
+                        ],
+                      ),
+                    ).animate(delay: 1000.ms).fadeIn().slideY(begin: 0.2),
+                  const SizedBox(height: 32),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(

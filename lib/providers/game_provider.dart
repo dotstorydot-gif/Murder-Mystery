@@ -21,6 +21,8 @@ class GameState {
   final int hintsRemaining;
   final List<String> notes;
   final Set<String> unlockedLocations;
+  final List<Map<String, String>> interrogationHistory; // [{suspectId, clueId, response}]
+
 
   const GameState({
     this.caseFile,
@@ -37,7 +39,9 @@ class GameState {
     this.hintsRemaining = 3,
     this.notes = const [],
     this.unlockedLocations = const {'Crime Scene'},
+    this.interrogationHistory = const [],
   });
+
 
   GameState copyWith({
     CaseFile? caseFile,
@@ -54,7 +58,9 @@ class GameState {
     int? hintsRemaining,
     List<String>? notes,
     Set<String>? unlockedLocations,
+    List<Map<String, String>>? interrogationHistory,
     bool clearMessage = false,
+
   }) {
     return GameState(
       caseFile: caseFile ?? this.caseFile,
@@ -71,7 +77,9 @@ class GameState {
       hintsRemaining: hintsRemaining ?? this.hintsRemaining,
       notes: notes ?? this.notes,
       unlockedLocations: unlockedLocations ?? this.unlockedLocations,
+      interrogationHistory: interrogationHistory ?? this.interrogationHistory,
     );
+
   }
 
   // ─── Derived Getters ───────────────────────────────────────────────────
@@ -118,6 +126,7 @@ class GameNotifier extends StateNotifier<GameState> {
         isLoading: false,
         phase: GamePhase.intro,
         suspectMoods: moods,
+        notes: caseFile.notes,
       );
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
@@ -198,11 +207,19 @@ class GameNotifier extends StateNotifier<GameState> {
       newMoods[suspectId] = 'defeated';
     }
 
+    // Log to history
+    final newHistory = [
+      ...state.interrogationHistory,
+      {'suspectId': suspectId, 'clueId': clueId, 'response': response}
+    ];
+
     state = state.copyWith(
       presentedEvidence: existing,
       suspectMoods: newMoods,
       confessedSuspectIds: newConfessed,
+      interrogationHistory: newHistory,
     );
+
 
     if (confessed && suspect.confessionTrigger.isNotEmpty) {
       return '💥 CONFESSION: ${suspect.dialogues['defeated'] ?? response}';
@@ -238,6 +255,9 @@ class GameNotifier extends StateNotifier<GameState> {
     if (state.hintsRemaining > 0) {
       state = state.copyWith(hintsRemaining: state.hintsRemaining - 1);
     }
+  }
+  void addHints(int amount) {
+    state = state.copyWith(hintsRemaining: state.hintsRemaining + amount);
   }
 
   void addEnergy(int amount) {

@@ -22,6 +22,10 @@ import '../screens/contacts/contacts_screen.dart';
 import '../screens/contacts/suspect_profile_screen.dart';
 import '../screens/hub/evidence_detail_screen.dart';
 import '../screens/files/decryption_screen.dart';
+import '../screens/interrogation/interrogation_history_screen.dart';
+import '../screens/messages/secure_comms_screen.dart';
+import '../screens/hub/season_teaser_screen.dart';
+
 
 final routerProvider = Provider<GoRouter>((ref) {
   final gameState = ref.watch(gameProvider);
@@ -79,7 +83,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/decryption/:fileId',
         builder: (_, state) => DecryptionScreen(fileId: state.pathParameters['fileId']!),
       ),
+      GoRoute(path: '/interrogation-history', builder: (_, __) => const InterrogationHistoryScreen()),
+      GoRoute(path: '/secure-comms', builder: (_, __) => const SecureCommsScreen()),
+      GoRoute(path: '/teasers', builder: (_, __) => const SeasonTeaserScreen()),
       GoRoute(path: '/game-over', builder: (_, __) => const GameOverScreen()),
+
     ],
   );
 });

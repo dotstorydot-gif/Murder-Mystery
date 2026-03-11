@@ -61,7 +61,7 @@ class EvidenceDetailScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 24),
-                  Text(clue.name.toUpperCase(), style: const TextStyle(color: AppTheme.textPrimary, fontSize: 24, fontWeight: FontWeight.black, letterSpacing: 1)),
+                  Text(clue.name.toUpperCase(), style: const TextStyle(color: AppTheme.textPrimary, fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 1)),
                   const SizedBox(height: 12),
                   const Divider(color: AppTheme.border),
                   const SizedBox(height: 12),

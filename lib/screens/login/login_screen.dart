@@ -49,33 +49,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Logo / Icon
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppTheme.accent, width: 2),
-                      boxShadow: [
-                        BoxShadow(color: AppTheme.accent.withOpacity(0.3), blurRadius: 20, spreadRadius: 2),
-                      ],
-                    ),
-                    child: const Icon(Icons.security_rounded, color: AppTheme.accent, size: 40),
-                  ).animate().scale(duration: 600.ms, curve: Curves.backOut),
-                  const SizedBox(height: 24),
+                  Image.asset(
+                    'assets/images/branding/logo_full.png',
+                    height: 180,
+                    fit: BoxFit.contain,
+                  ).animate().fadeIn(duration: 800.ms).slideY(begin: 0.1),
+                  const SizedBox(height: 16),
                   const Text(
-                    'CENTRAL INVESTIGATION UNIT',
+                    'EVERY PHONE HIDES A CRIME',
                     style: TextStyle(
-                      color: AppTheme.textPrimary,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 4,
-                    ),
-                  ).animate().fadeIn(delay: 200.ms),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'DIGITAL FORENSICS DIVISION',
-                    style: TextStyle(
-                      color: AppTheme.accent,
+                      color: AppTheme.textDim,
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 3,

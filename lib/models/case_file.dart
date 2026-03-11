@@ -206,6 +206,9 @@ class Suspect {
     this.isKiller = false,
   });
 
+  String get role => relation;
+
+
   factory Suspect.fromJson(Map<String, dynamic> json) => Suspect(
         id: json['id'],
         name: json['name'],
@@ -240,6 +243,9 @@ class Victim {
     required this.description,
   });
 
+  String get role => occupation;
+
+
   factory Victim.fromJson(Map<String, dynamic> json) => Victim(
         id: json['id'],
         name: json['name'],
@@ -259,9 +265,8 @@ class CaseFile {
   final List<Clue> clues;
   final List<MessageThread> messages;
   final List<GamePhoto> photos;
-  final List<GameFile> files;
-  final String killerId;
-  final String introText;
+  final String? finalTwist;
+  final List<String> notes;
 
   CaseFile({
     required this.caseId,
@@ -275,6 +280,8 @@ class CaseFile {
     required this.files,
     required this.killerId,
     required this.introText,
+    this.finalTwist,
+    this.notes = const [],
   });
 
   factory CaseFile.fromJson(Map<String, dynamic> json) => CaseFile(
@@ -299,6 +306,8 @@ class CaseFile {
             .toList(),
         killerId: json['killer_id'],
         introText: json['intro_text'],
+        finalTwist: json['final_twist'],
+        notes: (json['notes'] as List<dynamic>?)?.cast<String>() ?? [],
       );
 
   factory CaseFile.fromJsonString(String jsonString) =>

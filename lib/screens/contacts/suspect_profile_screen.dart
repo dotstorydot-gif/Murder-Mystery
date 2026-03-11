@@ -45,7 +45,7 @@ class SuspectProfileScreen extends ConsumerWidget {
                       boxShadow: [BoxShadow(color: AppTheme.accent.withOpacity(0.2), blurRadius: 20)],
                     ),
                     child: const Icon(Icons.person_rounded, size: 80, color: AppTheme.accent),
-                  ).animate().scale(curve: Curves.backOut),
+                  ).animate().scale(curve: Curves.easeOutBack),
                   const SizedBox(height: 16),
                   Text(suspect.name, style: const TextStyle(color: AppTheme.textPrimary, fontSize: 24, fontWeight: FontWeight.bold)),
                   Text(suspect.role.toUpperCase(), style: const TextStyle(color: AppTheme.accent, fontSize: 12, letterSpacing: 3)),

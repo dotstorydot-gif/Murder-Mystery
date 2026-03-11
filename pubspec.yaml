@@ -1,4 +1,4 @@
-name: find_the_killer
+name: murder_os
 description: "Find the Killer - A Mobile Mystery Game"
 publish_to: 'none'
 version: 1.0.0+1
@@ -47,6 +47,13 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/branding/app_icon.png"
+  remove_alpha_ios: true
 
 flutter:
   uses-material-design: true

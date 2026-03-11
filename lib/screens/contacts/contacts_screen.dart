@@ -38,7 +38,7 @@ class ContactsScreen extends ConsumerWidget {
 
   Widget _buildContactCard(BuildContext context, String name, String role, {bool isVictim = false, String? id}) {
     return Container(
-      margin: const EdgeInsets.bottom(12),
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(8),
