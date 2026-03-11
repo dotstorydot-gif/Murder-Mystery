@@ -1,0 +1,275 @@
+{
+  "case_id": "case_001",
+  "title": "The Velvet Room Murder",
+  "episode": 1,
+  "victim": {
+    "id": "victim_elias",
+    "name": "Elias Hart",
+    "age": 48,
+    "occupation": "Club Owner",
+    "description": "Found dead in the VIP lounge of The Velvet Room nightclub. Blunt force trauma."
+  },
+  "suspects": [
+    {
+      "id": "suspect_lena",
+      "name": "Lena Hart",
+      "relation": "Wife",
+      "age": 42,
+      "bio": "Elias's wife of 12 years. Rumored to know about the offshore accounts.",
+      "avatar": "lena",
+      "moods": ["neutral", "nervous", "angry", "defeated"],
+      "dialogues": {
+        "neutral": "I don't know what you want from me. I've already spoken to the police.",
+        "nervous": "Why do you keep showing me these... these things?",
+        "angry": "You're trying to pin this on me! I had nothing to do with it!",
+        "defeated": "Fine. Yes. I knew about the money. But I didn't kill him."
+      },
+      "evidence_responses": {
+        "dagger_photo": "That dagger... it belonged to the club collection. Anyone could have taken it.",
+        "financial_spreadsheet": "Elias always kept me in the dark about the finances.",
+        "security_footage": "That's not— that's not what it looks like.",
+        "threatening_message": "He was threatened constantly. It could have been anyone."
+      }
+    },
+    {
+      "id": "suspect_marco",
+      "name": "Marco Voss",
+      "relation": "Business Partner",
+      "age": 51,
+      "bio": "Co-owner of The Velvet Room. Has €2.3M in debt hidden in the books.",
+      "avatar": "marco",
+      "moods": ["neutral", "nervous", "angry", "defeated"],
+      "dialogues": {
+        "neutral": "Elias and I were partners. This is a tragedy for the whole team.",
+        "nervous": "Where did you get that? Who gave that to you?",
+        "angry": "Those numbers are WRONG. You don't understand high-stakes business.",
+        "defeated": "...Okay. OKAY! He was going to expose me. Turn me over to the investors. What was I supposed to do?!"
+      },
+      "evidence_responses": {
+        "dagger_photo": "I've never touched that thing in my life.",
+        "financial_spreadsheet": "Those are confidential business documents. How did you get access?",
+        "security_footage": "I was just talking to him. We argued, yes. But that's it.",
+        "threatening_message": "I... I sent that in anger. I didn't mean it literally."
+      },
+      "confession_trigger": ["financial_spreadsheet", "security_footage"],
+      "is_killer": true
+    },
+    {
+      "id": "suspect_nora",
+      "name": "Nora Vale",
+      "relation": "Club Singer",
+      "age": 29,
+      "bio": "The star performer at The Velvet Room. Had a secret relationship with Elias.",
+      "avatar": "nora",
+      "moods": ["neutral", "nervous", "angry", "defeated"],
+      "dialogues": {
+        "neutral": "Elias was a great boss. He believed in my music. That's all.",
+        "nervous": "I... we were close. But not in the way you're implying.",
+        "angry": "My private life is none of your business! None of this is!",
+        "defeated": "I loved him. But I didn't kill him. I was on stage when it happened. Check the recordings."
+      },
+      "evidence_responses": {
+        "dagger_photo": "Where was this taken? That's not the main club floor.",
+        "financial_spreadsheet": "I had nothing to do with the business side.",
+        "security_footage": "Yes, you can see me on stage right there. I have an alibi.",
+        "threatening_message": "That voice... that's not Elias's voice. That's Marco."
+      }
+    }
+  ],
+  "clues": [
+    {
+      "id": "dagger_photo",
+      "name": "Dagger Photo",
+      "type": "photo",
+      "description": "A photo showing a ornate dagger missing from the VIP lounge wall.",
+      "found": false,
+      "location": "photos_app",
+      "image": "clue_dagger",
+      "hotspot": {"x": 0.62, "y": 0.45, "radius": 0.08},
+      "unlocks": ["unknown_contact"]
+    },
+    {
+      "id": "financial_spreadsheet",
+      "name": "Financial Spreadsheet",
+      "type": "file",
+      "description": "The club's hidden financial records. Shows Marco Voss owes €2.3M.",
+      "found": false,
+      "location": "files_app",
+      "locked": true,
+      "lock_type": "rewarded_ad"
+    },
+    {
+      "id": "security_footage",
+      "name": "Security Footage",
+      "type": "file",
+      "description": "CCTV footage from 11:45 PM showing Marco entering the VIP lounge.",
+      "found": false,
+      "location": "files_app",
+      "locked": false
+    },
+    {
+      "id": "threatening_message",
+      "name": "Voice Message",
+      "type": "message",
+      "description": "An encrypted voice message from an unknown contact threatening Elias.",
+      "found": false,
+      "location": "messages_app",
+      "locked": true,
+      "lock_type": "clue_dependency",
+      "lock_requires": "dagger_photo"
+    }
+  ],
+  "messages": [
+    {
+      "id": "thread_lena",
+      "contact_id": "suspect_lena",
+      "contact_name": "Lena Hart",
+      "preview": "We need to talk about tonight...",
+      "locked": false,
+      "messages": [
+        {"sender": "lena", "text": "Elias, where are you? I've been calling.", "time": "10:32 PM"},
+        {"sender": "elias", "text": "Busy. Don't wait up.", "time": "10:41 PM"},
+        {"sender": "lena", "text": "We need to talk about tonight. About what Marco said.", "time": "10:45 PM"},
+        {"sender": "elias", "text": "Not now Lena.", "time": "10:47 PM"}
+      ]
+    },
+    {
+      "id": "thread_marco",
+      "contact_id": "suspect_marco",
+      "contact_name": "Marco Voss",
+      "preview": "The deal is off.",
+      "locked": false,
+      "messages": [
+        {"sender": "marco", "text": "We need to meet. NOW. Private VIP room.", "time": "10:55 PM"},
+        {"sender": "elias", "text": "I know what you did Marco.", "time": "11:02 PM"},
+        {"sender": "marco", "text": "The deal is off. Come alone or there WILL be consequences.", "time": "11:08 PM"},
+        {"sender": "elias", "text": "You wouldn't dare.", "time": "11:10 PM"}
+      ]
+    },
+    {
+      "id": "thread_nora",
+      "contact_id": "suspect_nora",
+      "contact_name": "Nora Vale",
+      "preview": "Break a leg tonight 🎵",
+      "locked": false,
+      "messages": [
+        {"sender": "elias", "text": "Break a leg tonight 🎵", "time": "8:00 PM"},
+        {"sender": "nora", "text": "Thank you ❤️ Are you coming to watch?", "time": "8:05 PM"},
+        {"sender": "elias", "text": "Wouldn't miss it.", "time": "8:07 PM"}
+      ]
+    },
+    {
+      "id": "thread_unknown",
+      "contact_id": "unknown",
+      "contact_name": "Unknown Contact",
+      "preview": "[ENCRYPTED]",
+      "locked": true,
+      "lock_requires": "dagger_photo",
+      "messages": [
+        {"sender": "unknown", "text": "I know you're planning to call the auditors.", "time": "9:15 PM"},
+        {"sender": "unknown", "text": "Do it and you'll regret it.", "time": "9:16 PM"},
+        {"sender": "elias", "text": "Who is this?", "time": "9:20 PM"},
+        {"sender": "unknown", "text": "Someone who has everything to lose. And nothing to hold them back.", "time": "9:21 PM"}
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "id": "photo_dagger",
+      "image": "photo_daggers",
+      "caption": "VIP Lounge Wall — 7:30 PM",
+      "has_hotspot": true,
+      "hotspot_clue_id": "dagger_photo",
+      "hotspot": {"x": 0.62, "y": 0.45, "label": "Missing Dagger"}
+    },
+    {
+      "id": "photo_club",
+      "image": "photo_club_night",
+      "caption": "The Velvet Room — Opening Night",
+      "has_hotspot": false
+    },
+    {
+      "id": "photo_victim",
+      "image": "photo_elias",
+      "caption": "Elias Hart — Profile Photo",
+      "has_hotspot": false
+    },
+    {
+      "id": "photo_vip",
+      "image": "photo_crime_scene",
+      "caption": "VIP Lounge — Crime Scene [RESTRICTED]",
+      "has_hotspot": false
+    },
+    {
+      "id": "photo_nora_stage",
+      "image": "photo_nora_stage",
+      "caption": "Nora Vale — 11:43 PM Performance",
+      "has_hotspot": false
+    },
+    {
+      "id": "photo_marco_lounge",
+      "image": "photo_marco_cctv",
+      "caption": "CCTV Frame — 11:47 PM",
+      "has_hotspot": false
+    }
+  ],
+  "files": [
+    {
+      "id": "file_financial",
+      "name": "VelvetRoom_Financials_Q4.xlsx",
+      "type": "spreadsheet",
+      "icon": "spreadsheet",
+      "description": "Quarterly financial report – restricted access",
+      "locked": true,
+      "lock_type": "rewarded_ad",
+      "clue_id": "financial_spreadsheet",
+      "content": [
+        {"row": "Marco Voss — Personal Draw", "value": "€ 845,000"},
+        {"row": "Undisclosed liability (Offshore)", "value": "€ 2,300,000"},
+        {"row": "Flagged by auditors (DRAFT)", "value": "Pending review"},
+        {"row": "Note", "value": "Elias Hart requested external audit — 2026-03-08"}
+      ]
+    },
+    {
+      "id": "file_cctv",
+      "name": "CCTV_VIP_2026-03-09_23h.mp4",
+      "type": "video",
+      "icon": "video",
+      "description": "Security camera export — VIP Lounge",
+      "locked": false,
+      "clue_id": "security_footage",
+      "content_description": "Shows Marco Voss entering VIP Lounge at 11:47 PM and exiting at 11:58 PM. Elias Hart does not exit."
+    },
+    {
+      "id": "file_autopsy",
+      "name": "AutopsyReport_Hart.pdf",
+      "type": "pdf",
+      "icon": "pdf",
+      "description": "Medical Examiner preliminary report",
+      "locked": false,
+      "content": [
+        {"row": "Victim", "value": "Elias Hart, M, 48"},
+        {"row": "Cause of Death", "value": "Blunt force trauma (cranial)"},
+        {"row": "Time of Death", "value": "11:45 PM – 12:05 AM (estimated)"},
+        {"row": "Weapon", "value": "Heavy, ornate object — consistent with antique blade handle"},
+        {"row": "Findings", "value": "No defensive wounds. Victim did not struggle."}
+      ]
+    },
+    {
+      "id": "file_contract",
+      "name": "VossHart_Partnership.pdf",
+      "type": "pdf",
+      "icon": "pdf",
+      "description": "Original business partnership agreement (2019)",
+      "locked": false,
+      "content": [
+        {"row": "Partners", "value": "Elias Hart & Marco Voss"},
+        {"row": "Signed", "value": "March 14, 2019"},
+        {"row": "Clause 12.3", "value": "In the event of one partner's death, full ownership transfers to the surviving partner."},
+        {"row": "Note", "value": "This clause was contested by Lena Hart in 2024 — case dismissed."}
+      ]
+    }
+  ],
+  "killer_id": "suspect_marco",
+  "intro_text": "You received an anonymous tip. A burner phone was left at your office door. The phone belonged to Elias Hart — found dead in his own nightclub, The Velvet Room. No witnesses. Three suspects. You have 72 hours before evidence goes cold.\n\nStart investigating."
+}
